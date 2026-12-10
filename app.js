@@ -219,7 +219,7 @@ function dayCard(d, opts) {
   if (!d.done && !opts.revealed) {
     return head + `<div class="door" data-reveal="${d.tarih}"><div class="arch"><b>${d.gun}</b></div><div class="knob"></div><div class="hint">${L.tapToOpen}</div></div>`;
   }
-  const quote = `<div class="quote">${d.arapcaGorsel ? `<img class="arimg" src="ayet/${esc(d.arapcaGorsel)}" alt=""><div class="small muted center" style="margin:-8px 0 10px;font-size:11px">Diyanet Mushafı</div>` : ''}${d.arapca ? `<div class="ar">${esc(d.arapca)}</div>` : ''}<div class="tx">${esc(d.alinti)}</div>${d.meal && d.meal !== d.alinti ? `<div class="small muted" style="margin-top:8px">${esc(d.meal)}</div>` : ''}
+  const quote = `<div class="quote">${d.arapcaGorsel ? `<img class="arimg" src="${esc(d.arapcaGorsel)}" alt=""><div class="small muted center" style="margin:-8px 0 10px;font-size:11px">Diyanet Mushafı</div>` : ''}${d.arapca ? `<div class="ar">${esc(d.arapca)}</div>` : ''}<div class="tx">${esc(d.alinti)}</div>${d.meal && d.meal !== d.alinti ? `<div class="small muted" style="margin-top:8px">${esc(d.meal)}</div>` : ''}
     <div class="src">${esc(d.kaynak)}${d.link ? ` · <a href="${esc(d.link)}" target="_blank" rel="noopener">${L.more}</a>` : ''}</div></div>`;
   if (d.done) {
     return head + quote + `<div class="donebar">🌸 ${L.doneMsg} <span class="spacer"></span><span class="badge sage">${esc(L.levels[d.doneLevel] ? L.levels[d.doneLevel][0] : '')}</span></div>` +
