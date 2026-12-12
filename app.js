@@ -10,7 +10,7 @@ const $toast = document.getElementById('toast');
 const T = {
   tr: {
     appName: 'Üç Aylar', sub: 'Recep · Şaban · Ramazan', login: 'Giriş yap', register: 'Kayıt ol', username: 'Kullanıcı adı', pin: 'PIN (4–8 rakam)',
-    pin2: 'PIN tekrar', joinCode: 'Grup kodu (mentorundan)', realName: 'Adın ve soyadının ilk harfi (ör. Ayşe K.)', realNameHint: 'Sadece mentorun ve sorumlular görür.',
+    pin2: 'PIN tekrar', joinCode: 'Kayıt kodu', realName: 'Adın ve soyadının ilk harfi (ör. Ayşe K.)', realNameHint: 'Sadece mentorun ve sorumlular görür.',
     nickname: 'Takma ad (sıralamada görünen)', usernameHint: 'küçük harf, rakam, nokta (ör. ayse.k)', go: 'Devam', logout: 'Çıkış yap',
     hello: 'Selam', points: 'puan', tabs: { bugun: 'Bugün', takvim: 'Takvim', hatim: 'Hatim', bahce: 'Bahçe', sira: 'Sıralama', grup: 'Grubum', genel: 'Genel', yonetim: 'Yönetim' },
     levels: { damla: ['Damla', '5 dk'], dere: ['Dere', '10 dk'], nehir: ['Nehir', '30 dk'] }, levelQ: 'Bugün ne kadar vaktin var?',
@@ -36,6 +36,7 @@ const T = {
     members: 'Üyeler', joinShare: 'Kayıt kodu', today: 'Bugün', doors: 'Kapı', streakS: 'Seri', pts: 'Puan', lastSeen: 'Son', resetPin: 'PIN sıfırla', newPinFor: n => `${n} için yeni PIN`,
     overview: 'Genel bakış', groups: 'Gruplar', activeToday: 'bugün aktif', doorRate: 'kapı oranı', hatimDone: 'tamamlanan hatim',
     newGroup: 'Yeni grup', groupName: 'Grup adı', sinif: 'Sınıf', create: 'Oluştur', newStaff: 'Yeni mentor / mesul', role: 'Rol', group: 'Grup', staff: 'Ekip',
+    studentRank: 'Öğrenci sıralaması', showRank: 'Sıralamayı göster', group2: 'Grup', loading: 'Yükleniyor…', rkNick: 'Takma ad', rkReal: 'Gerçek isim', rkNickHint: 'Kızların gördüğü sıralama: sadece kendini gösteren öğrenciler, takma adla. Paylaşılabilir.', rkRealHint: 'Sadece senin için – paylaşma.', rkHidden: 'gizli', rkShowHidden: 'Sıralamada gizli olanları da göster', rkNeedUpdate: 'Kimin gizli olduğunu görmek için Code.gs güncellenmeli.',
     namaz: 'Namaz', farz: 'Vakit namazları', vakit: { sabah: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' }, kaza: 'Kaza namazı', kazaHint: 'Her kaza namazı', nafile: 'Nafile (2 rekât)', nafileHint: 'Kuşluk, evvâbîn, hacet, tesbih… ve uyumadan kılınan gece namazı', teheccud: 'Teheccüd (2 rekât)', teheccudHint: 'Uyuduktan sonra kalkarak kılınan gece namazı', namazOzel: 'Özel günlerinde namaz yok; dilersen zikir ve dua ile değerlendir 🌸', perUnit: 'puan', mentorRank: 'Mentorlar arası sıralama', mentors: 'Mentorlar',
     duyuru: 'Duyuru', duyuruNew: 'Yeni duyuru', duyuruText: 'Mesaj', duyuruTarget: 'Kime?', duyuruAll: 'Herkes', duyuruUntil: 'Şu tarihe kadar göster', send: 'Gönder', del: 'Sil',
     roles: { mentor: 'Mentor', mesul: 'Mesul', admin: 'Admin', ogrenci: 'Öğrenci' }, close: 'Kapat', back: '‹ Geri', source: 'Kaynak', more: 'Devamını oku',
@@ -45,7 +46,7 @@ const T = {
   },
   de: {
     appName: 'Üç Aylar', sub: 'Recep · Şaban · Ramazan', login: 'Anmelden', register: 'Registrieren', username: 'Benutzername', pin: 'PIN (4–8 Ziffern)',
-    pin2: 'PIN wiederholen', joinCode: 'Gruppencode (von deiner Mentorin)', realName: 'Vorname und erster Buchstabe des Nachnamens (z. B. Ayşe K.)', realNameHint: 'Sehen nur deine Mentorin und die Verantwortlichen.',
+    pin2: 'PIN wiederholen', joinCode: 'Anmeldecode', realName: 'Vorname und erster Buchstabe des Nachnamens (z. B. Ayşe K.)', realNameHint: 'Sehen nur deine Mentorin und die Verantwortlichen.',
     nickname: 'Spitzname (in der Rangliste)', usernameHint: 'Kleinbuchstaben, Zahlen, Punkt (z. B. ayse.k)', go: 'Weiter', logout: 'Abmelden',
     hello: 'Selam', points: 'Punkte', tabs: { bugun: 'Heute', takvim: 'Kalender', hatim: 'Hatim', bahce: 'Garten', sira: 'Rangliste', grup: 'Meine Gruppe', genel: 'Übersicht', yonetim: 'Verwaltung' },
     levels: { damla: ['Damla', '5 Min'], dere: ['Dere', '10 Min'], nehir: ['Nehir', '30 Min'] }, levelQ: 'Wie viel Zeit hast du heute?',
@@ -71,6 +72,7 @@ const T = {
     members: 'Mitglieder', joinShare: 'Anmeldecode', today: 'Heute', doors: 'Türchen', streakS: 'Serie', pts: 'Punkte', lastSeen: 'Zuletzt', resetPin: 'PIN zurücksetzen', newPinFor: n => `Neue PIN für ${n}`,
     overview: 'Übersicht', groups: 'Gruppen', activeToday: 'heute aktiv', doorRate: 'Türchen-Quote', hatimDone: 'Hatim fertig',
     newGroup: 'Neue Gruppe', groupName: 'Gruppenname', sinif: 'Klasse', create: 'Anlegen', newStaff: 'Neue Mentorin / Mesul', role: 'Rolle', group: 'Gruppe', staff: 'Team',
+    studentRank: 'Rangliste der Schülerinnen', showRank: 'Rangliste anzeigen', group2: 'Gruppe', loading: 'Wird geladen…', rkNick: 'Spitzname', rkReal: 'Echter Name', rkNickHint: 'Die Rangliste, die die Mädchen sehen: nur freigeschaltete, mit Spitznamen. Zum Teilen geeignet.', rkRealHint: 'Nur für dich – nicht teilen.', rkHidden: 'versteckt', rkShowHidden: 'Auch die zeigen, die sich in der Rangliste verstecken', rkNeedUpdate: 'Um zu sehen, wer versteckt ist, muss Code.gs aktualisiert werden.',
     namaz: 'Namaz', farz: 'Pflichtgebete', vakit: { sabah: 'Sabah', ogle: 'Öğle', ikindi: 'İkindi', aksam: 'Akşam', yatsi: 'Yatsı' }, kaza: 'Kaza (Nachholgebet)', kazaHint: 'Je Kaza-Gebet', nafile: 'Nafile (2 Rekât)', nafileHint: 'Kuşluk, Evvâbîn, Hacet, Tesbih… und Nachtgebet ohne vorher zu schlafen', teheccud: 'Teheccüd (2 Rekât)', teheccudHint: 'Nachtgebet, nachdem man geschlafen hat und aufgestanden ist', namazOzel: 'An diesen Tagen kein Namaz – gern Zikir und Dua 🌸', perUnit: 'Punkte', mentorRank: 'Rangliste unter Mentorinnen', mentors: 'Mentorinnen',
     duyuru: 'Mitteilung', duyuruNew: 'Neue Mitteilung', duyuruText: 'Nachricht', duyuruTarget: 'An wen?', duyuruAll: 'Alle', duyuruUntil: 'Anzeigen bis', send: 'Senden', del: 'Löschen',
     roles: { mentor: 'Mentorin', mesul: 'Mesul', admin: 'Admin', ogrenci: 'Schülerin' }, close: 'Schließen', back: '‹ Zurück', source: 'Quelle', more: 'Weiterlesen',
@@ -126,7 +128,7 @@ async function boot() {
   render();
 }
 const isStaff = () => S && S.user.role !== 'ogrenci';
-const plays = () => S && (S.user.role === 'ogrenci' || S.user.role === 'mentor');
+const plays = () => !!S && S.user.role !== 'mesul';
 
 // ---------- Anmeldung ----------
 function renderAuth(mode) {
@@ -180,7 +182,7 @@ function tabsFor() {
   if (r === 'ogrenci') return [['bugun', '🚪'], ['takvim', '🗓️'], ['hatim', '📖'], ['bahce', '🌷'], ['sira', '⭐']];
   if (r === 'mentor') return [['bugun', '🚪'], ['takvim', '🗓️'], ['hatim', '📖'], ['bahce', '🌷'], ['sira', '⭐'], ['grup', '👭']];
   if (r === 'mesul') return [['genel', '📊'], ['takvim', '🗓️'], ['hatim', '📖']];
-  return [['genel', '📊'], ['yonetim', '⚙️'], ['takvim', '🗓️'], ['hatim', '📖']];
+  return [['genel', '📊'], ['bugun', '🚪'], ['takvim', '🗓️'], ['hatim', '📖'], ['bahce', '🌷'], ['yonetim', '⚙️']];
 }
 function render() {
   if (!S) return;
@@ -499,11 +501,45 @@ async function viewOverview(v) {
     <div class="card" style="overflow-x:auto"><h2>${L.groups}</h2><table class="tbl"><thead><tr><th>${L.group}</th><th>${L.members}</th><th>${L.today}</th><th>${L.doorRate}</th><th>Ø ${L.pts}</th></tr></thead><tbody>
     ${r.groups.map(g => `<tr class="click" data-g="${esc(g.groupCode)}"><td><b>${esc(g.ad)}</b><br><small class="muted">${esc(g.sinif)}. · ${esc(g.mentor || '–')}</small></td><td>${g.members}</td><td>${g.todayActive}</td><td>${g.doorRate}%</td><td>${g.avgPoints}</td></tr>`).join('')}
     </tbody></table></div>
+    <div class="card" style="overflow-x:auto" id="srank"><div class="row"><h2 style="margin:0;flex:1">⭐ ${L.studentRank}</h2><button class="btn sm soft" id="srbtn">${L.showRank}</button></div></div>
     ${(r.mentors || []).length ? `<div class="card" style="overflow-x:auto"><h2>👩‍🏫 ${L.mentors}</h2><table class="tbl"><thead><tr><th></th><th>${L.today}</th><th>${L.doors}</th><th>${L.streakS}</th><th>${L.pts}</th></tr></thead><tbody>${r.mentors.map(m => `<tr><td><b>${esc(m.realName)}</b><br><small class="muted">${esc(m.group)}</small></td><td>${m.todayDone ? '🌸' : '–'}</td><td>${m.doorsDone}/${r.doorsAvail}</td><td>${m.streak ? '🔥' + m.streak : '–'}</td><td><b>${m.points}</b></td></tr>`).join('')}</tbody></table></div>` : ''}
     ${S.user.role === 'mesul' ? duyuruForm() : ''}
     <div class="card"><h2>📖 Hatim</h2>${['kuran', 'cevsen', 'tevhidname'].map(k => `<div class="row small" style="margin:6px 0"><b style="width:100px">${L.hatimKinds[k]}</b><span class="spacer">${L.round(r.hatim[k].round)}: ${r.hatim[k].progress.done}/${r.hatim[k].progress.total}</span><span class="badge sage">✓ ${r.hatim[k].completed}</span></div>`).join('')}</div>`;
   qsa('[data-g]', v).forEach(tr => tr.onclick = () => { staffView = tr.dataset.g; render(); });
   bindDuyuru(v);
+  const sb = qs('#srbtn', v);
+  const box = qs('#srank', v);
+  const drawRank = async (mode) => {
+    box.innerHTML = `<div class="row"><h2 style="margin:0;flex:1">⭐ ${L.studentRank}</h2></div>
+      <div class="seg" style="margin:10px 0"><button data-rk="nick" class="${mode === 'nick' ? 'on' : ''}">${L.rkNick}</button><button data-rk="real" class="${mode === 'real' ? 'on' : ''}">${L.rkReal}</button></div>
+      <p class="small muted" style="margin:0 0 8px">${mode === 'nick' ? L.rkNickHint : '🔒 ' + L.rkRealHint}</p><div id="rkbody" class="muted small">${L.loading}</div>`;
+    qsa('[data-rk]', box).forEach(b => b.onclick = () => drawRank(b.dataset.rk));
+    const body = qs('#rkbody', box);
+    try {
+      if (mode === 'nick') {
+        const x = await api('ranking');
+        body.className = '';
+        body.innerHTML = (x.list.length ? `<table class="tbl"><tbody>${x.list.map((m, i) => `<tr><td style="width:34px"><b>${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</b></td><td>${esc(m.nickname)}</td><td style="text-align:right"><b>${m.total}</b></td></tr>`).join('')}</tbody></table>` : `<p class="muted">${L.empty}</p>`) +
+          `<h2 style="margin-top:16px">${L.groupRank}</h2><table class="tbl"><tbody>${x.groups.map((g, i) => `<tr><td style="width:34px">${i + 1}</td><td>${esc(g.ad)}</td><td style="text-align:right"><b>${g.avg}</b></td></tr>`).join('')}</tbody></table>`;
+      } else {
+        const res = await Promise.all(r.groups.map(g => api('group', { groupCode: g.groupCode }).catch(() => null)));
+        const all = [];
+        res.forEach(x => { if (x) x.members.forEach(m => all.push(Object.assign({ gad: x.group.ad }, m))); });
+        all.sort((a, b) => b.points - a.points);
+        const known = all.some(m => m.showRank !== undefined);
+        const draw = () => {
+          const showHidden = drawRank.hidden !== false;
+          const list = showHidden ? all : all.filter(m => m.showRank !== false);
+          body.className = '';
+          body.innerHTML = (known ? `<div class="ozel" style="margin:0 0 10px"><button class="switch ${showHidden ? 'on' : ''}" id="rkh" aria-label="${L.rkShowHidden}"></button><span>${L.rkShowHidden}</span></div>` : `<p class="small muted" style="margin:0 0 8px">${L.rkNeedUpdate}</p>`) +
+            (list.length ? `<table class="tbl"><thead><tr><th></th><th></th><th>${L.group2}</th><th>${L.doors}</th><th>${L.pts}</th></tr></thead><tbody>${list.map((m, i) => `<tr><td style="width:30px"><b>${i + 1}</b></td><td><b>${esc(m.realName)}</b>${m.showRank === false ? ` <span class="tag">🙈 ${L.rkHidden}</span>` : ''}<br><small class="muted">${esc(m.nickname)}</small></td><td><small>${esc(m.gad)}</small></td><td>${m.doorsDone}</td><td><b>${m.points}</b></td></tr>`).join('')}</tbody></table>` : `<p class="muted">${L.empty}</p>`);
+          const t = qs('#rkh', body); if (t) t.onclick = () => { drawRank.hidden = !showHidden; draw(); };
+        };
+        draw();
+      }
+    } catch (e) { body.textContent = errText(e.code); }
+  };
+  if (sb) sb.onclick = () => drawRank('nick');
 }
 function duyuruForm() {
   const L = t(); const admin = S.user.role === 'admin';
@@ -538,11 +574,11 @@ async function viewAdmin(v) {
       <label class="f" id="fgrp"><span>${L.group}</span><select name="groupCode">${r.groups.map(g => `<option value="${esc(g.groupCode)}">${esc(g.ad)} (${esc(g.sinif)}.)</option>`).join('')}</select></label>
       <label class="f hidden" id="fsin"><span>${L.sinif}</span><select name="sinif"><option value="10">10</option><option value="12">11/12</option><option value="13">13</option></select></label>
       <div class="err" id="se"></div><button class="btn block">${L.create}</button></form>
-    <div class="card" style="overflow-x:auto"><h2>${L.groups}</h2><table class="tbl"><tbody>${r.groups.map(g => `<tr><td><b>${esc(g.ad)}</b><br><small class="muted">${esc(g.sinif)}. · ${esc(g.mentor || '–')}</small></td><td><span class="code">${esc(g.joinCode)}</span></td></tr>`).join('')}</tbody></table></div>
+    <div class="card" style="overflow-x:auto"><h2>${L.groups}</h2><table class="tbl"><tbody>${r.groups.map(g => `<tr><td><b>${esc(g.ad)}</b><br><small class="muted">${esc(g.sinif)}. · ${esc(g.mentor || '–')}</small></td><td><small class="muted">${lang === 'tr' ? 'Öğrenci' : 'Schülerinnen'}</small><br><span class="code">${esc(g.joinCode)}</span></td><td><small class="muted">Mentor</small><br><span class="code">${esc(g.mentorCode || '–')}</span></td></tr>`).join('')}</tbody></table></div>
     <div class="card" style="overflow-x:auto"><h2>${L.staff}</h2><table class="tbl"><tbody>${r.staff.map(s => `<tr><td><b>${esc(s.realName)}</b><br><small class="muted">${esc(s.username)}</small></td><td>${esc(L.roles[s.role])}</td><td><small>${esc(s.sinif || '')}</small></td><td>${s.role !== 'admin' ? `<button class="btn sm ghost" data-reset="${esc(s.username)}" data-name="${esc(s.realName)}">PIN</button>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
   const fs = qs('#fs', v);
   qs('[name=role]', fs).onchange = e => { qs('#fgrp', fs).classList.toggle('hidden', e.target.value !== 'mentor'); qs('#fsin', fs).classList.toggle('hidden', e.target.value !== 'mesul'); };
-  qs('#fg', v).onsubmit = async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); try { const x = await api('adminCreateGroup', f); toast(`${L.joinShare}: ${x.joinCode}`); render(); } catch (er) { qs('#ge', v).textContent = errText(er.code); } };
+  qs('#fg', v).onsubmit = async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); try { const x = await api('adminCreateGroup', f); toast(`${x.joinCode} · Mentor: ${x.mentorCode}`); render(); } catch (er) { qs('#ge', v).textContent = errText(er.code); } };
   fs.onsubmit = async e => { e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)); f.username = (f.username || '').trim().toLowerCase(); try { await api('adminCreateStaff', f); toast(L.saved); render(); } catch (er) { qs('#se', v).textContent = errText(er.code); } };
   qsa('[data-reset]', v).forEach(b => b.onclick = () => resetPinDialog(b.dataset.reset, b.dataset.name));
   bindDuyuru(v);
