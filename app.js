@@ -522,7 +522,13 @@ async function viewOverview(v) {
         body.innerHTML = (x.list.length ? `<table class="tbl"><tbody>${x.list.map((m, i) => `<tr><td style="width:34px"><b>${i < 3 ? ['🥇', '🥈', '🥉'][i] : i + 1}</b></td><td>${esc(m.nickname)}</td><td style="text-align:right"><b>${m.total}</b></td></tr>`).join('')}</tbody></table>` : `<p class="muted">${L.empty}</p>`) +
           `<h2 style="margin-top:16px">${L.groupRank}</h2><table class="tbl"><tbody>${x.groups.map((g, i) => `<tr><td style="width:34px">${i + 1}</td><td>${esc(g.ad)}</td><td style="text-align:right"><b>${g.avg}</b></td></tr>`).join('')}</tbody></table>`;
       } else {
-        const res = await Promise.all(r.groups.map(g => api('group', { groupCode: g.groupCode }).catch(() => null)));
+        // nacheinander (je 2 gleichzeitig), sonst lehnt Google zu viele parallele Anfragen ab
+        const res = []; let failed = 0;
+        for (let i = 0; i < r.groups.length; i += 2) {
+          const part = await Promise.all(r.groups.slice(i, i + 2).map(g => api('group', { groupCode: g.groupCode }).catch(() => api('group', { groupCode: g.groupCode }).catch(() => { failed++; return null; }))));
+          res.push(...part);
+          body.textContent = `${L.loading} ${Math.min(i + 2, r.groups.length)}/${r.groups.length}`;
+        }
         const all = [];
         res.forEach(x => { if (x) x.members.forEach(m => all.push(Object.assign({ gad: x.group.ad }, m))); });
         all.sort((a, b) => b.points - a.points);
@@ -531,7 +537,7 @@ async function viewOverview(v) {
           const showHidden = drawRank.hidden !== false;
           const list = showHidden ? all : all.filter(m => m.showRank !== false);
           body.className = '';
-          body.innerHTML = (known ? `<div class="ozel" style="margin:0 0 10px"><button class="switch ${showHidden ? 'on' : ''}" id="rkh" aria-label="${L.rkShowHidden}"></button><span>${L.rkShowHidden}</span></div>` : `<p class="small muted" style="margin:0 0 8px">${L.rkNeedUpdate}</p>`) +
+          body.innerHTML = (failed ? `<p class="small" style="color:#B23B2E;font-weight:700;margin:0 0 8px">⚠ ${failed} ${L.groups.toLowerCase()}: ${L.errors.net}</p>` : '') + (known ? `<div class="ozel" style="margin:0 0 10px"><button class="switch ${showHidden ? 'on' : ''}" id="rkh" aria-label="${L.rkShowHidden}"></button><span>${L.rkShowHidden}</span></div>` : `<p class="small muted" style="margin:0 0 8px">${L.rkNeedUpdate}</p>`) +
             (list.length ? `<table class="tbl"><thead><tr><th></th><th></th><th>${L.group2}</th><th>${L.doors}</th><th>${L.pts}</th></tr></thead><tbody>${list.map((m, i) => `<tr><td style="width:30px"><b>${i + 1}</b></td><td><b>${esc(m.realName)}</b>${m.showRank === false ? ` <span class="tag">🙈 ${L.rkHidden}</span>` : ''}<br><small class="muted">${esc(m.nickname)}</small></td><td><small>${esc(m.gad)}</small></td><td>${m.doorsDone}</td><td><b>${m.points}</b></td></tr>`).join('')}</tbody></table>` : `<p class="muted">${L.empty}</p>`);
           const t = qs('#rkh', body); if (t) t.onclick = () => { drawRank.hidden = !showHidden; draw(); };
         };
