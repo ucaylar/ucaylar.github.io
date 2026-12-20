@@ -74,6 +74,9 @@ label.f input:focus,label.f select:focus{border-color:var(--rose)}
 .badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--lav-soft);color:var(--lav)}
 .badge.gold{background:var(--gold-soft);color:#8A6A1F}
 .badge.sage{background:var(--sage-soft);color:var(--sage)}
+.badge.rose{background:var(--rose-soft);color:var(--rose)}
+details.card summary::-webkit-details-marker{display:none}
+details.card .prog{margin-top:8px}
 
 .quote{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px 20px;margin:12px 0;position:relative}
 .quote .ar{font-family:Amiri,serif;font-size:26px;direction:rtl;text-align:center;line-height:1.9;color:#5B3A2E;margin-bottom:10px}

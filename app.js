@@ -25,6 +25,9 @@ const T = {
     hatimIntro: 'Bediüzzaman Hazretleri üç aylar girince Kur’ân’ı talebelerine cüz cüz taksim ettirirmiş; böylece her gün bir hatim indirilirmiş. Haydi biz de birlikte okuyalım!',
     hatimKinds: { kuran: 'Kur’ân', cevsen: 'Cevşen', tevhidname: 'Tevhidnâme' }, round: n => `${n}. hatim`, completedN: n => `Bu üç ayda ${n} hatim tamamlandı`,
     take: 'Al', whole: 'Tamamı', half1: '1. yarı', half2: '2. yarı', release: 'Bırak', read: 'Okudum ✓', mine: 'Sende', takenBy: n => n ? `${n} aldı` : 'Alındı', doneTag: 'Okundu',
+    hlimit: (n, m) => m === 1 ? 'Her seferinde bir bölüm alabilirsin 🌸' : `Sende ${n}/${m} bölüm var. Okuduğunu işaretleyince yenisini alabilirsin.`, hlimitFull: m => m === 1 ? 'Sende bir bölüm var 🌸 Önce onu okuyup “Okudum” de, sonra yenisini alabilirsin.' : `Şu an ${m} bölümün var 🌸 Önce onları okuyup işaretle, sonra yenisini alabilirsin.`,
+    nextRoundHint: 'Bu hatmin bütün bölümleri alındı – bir sonraki hatim açıldı!', waitTitle: 'Okumanı bekleyenler', waitDays: d => d === 0 ? 'bugün alındı' : `${d} gündür`,
+    bekleyen: 'Bekleyen okumalar', bekleyenNone: 'Bekleyen okuma yok 🌸', serbest: 'Boşalt', serbestQ: 'Bu bölüm tekrar boşa çıksın mı?',
     free: 'Boşta', duaReminder: 'Hatim duasını unutmayalım! Bütün bölümler okununca yapılır.', duaWait: 'Önce bütün bölümler okunmalı.',
     garden: 'Bahçem', chooseFlower: 'Hangi çiçeği yetiştirmek istersin?', flowers: { gul: 'Gül', lale: 'Lale', papatya: 'Papatya', aycicegi: 'Ayçiçeği', menekse: 'Menekşe' },
     credit: 'Bahçe kredisi', shop: { su: 'Su', gunes: 'Güneş', gubre: 'Gübre' }, gardenHint: 'Toplam puanların hiç azalmaz. Sadece bahçe kredisini harcarsın.',
@@ -42,7 +45,7 @@ const T = {
     roles: { mentor: 'Mentor', mesul: 'Mesul', admin: 'Admin', ogrenci: 'Öğrenci' }, close: 'Kapat', back: '‹ Geri', source: 'Kaynak', more: 'Devamını oku',
     errors: { login: 'Kullanıcı adı veya PIN yanlış.', locked: 'Çok fazla deneme. 15 dakika sonra tekrar dene.', join_code: 'Grup kodu bulunamadı.', username_taken: 'Bu kullanıcı adı alınmış.',
       username_format: 'Kullanıcı adı 3–20 karakter: küçük harf, rakam, nokta.', pin_format: 'PIN 4–8 rakam olmalı.', name: 'Lütfen adını yaz.', nickname: 'Takma ad en az 2 harf.',
-      taken: 'Bu bölümü az önce başkası aldı.', credit: 'Yeterli kredin yok.', auth: 'Oturum sona erdi. Lütfen tekrar giriş yap.', pinmatch: 'PIN’ler aynı değil.', net: 'Bağlantı sorunu. Tekrar dene.', already: 'Bu kapı zaten açık.', dua_wait: 'Önce bütün bölümler okunmalı.', locked_day: 'Bu kapı henüz kilitli.', fields: 'Lütfen bütün alanları doldur.' },
+      taken: 'Bu bölümü az önce başkası aldı.', credit: 'Yeterli kredin yok.', auth: 'Oturum sona erdi. Lütfen tekrar giriş yap.', pinmatch: 'PIN’ler aynı değil.', net: 'Bağlantı sorunu. Tekrar dene.', already: 'Bu kapı zaten açık.', dua_wait: 'Önce bütün bölümler okunmalı.', hatim_limit: 'Önce aldığın bölümleri oku 🌸', round_closed: 'Bu hatim henüz açılmadı.', locked_day: 'Bu kapı henüz kilitli.', fields: 'Lütfen bütün alanları doldur.' },
   },
   de: {
     appName: 'Üç Aylar', sub: 'Recep · Şaban · Ramazan', login: 'Anmelden', register: 'Registrieren', username: 'Benutzername', pin: 'PIN (4–8 Ziffern)',
@@ -61,6 +64,9 @@ const T = {
     hatimIntro: 'Bediüzzaman ließ zu Beginn der drei Monate den Koran Cüz für Cüz unter seinen Schülern aufteilen – so wurde jeden Tag ein Hatim gelesen. Lasst uns das auch gemeinsam machen!',
     hatimKinds: { kuran: 'Koran', cevsen: 'Cevşen', tevhidname: 'Tevhidnâme' }, round: n => `${n}. Hatim`, completedN: n => `${n} Hatim in diesen drei Monaten abgeschlossen`,
     take: 'Nehmen', whole: 'Ganz', half1: '1. Hälfte', half2: '2. Hälfte', release: 'Freigeben', read: 'Gelesen ✓', mine: 'Bei dir', takenBy: n => n ? `${n} hat es` : 'Vergeben', doneTag: 'Gelesen',
+    hlimit: (n, m) => m === 1 ? 'Du kannst immer einen Teil auf einmal nehmen 🌸' : `Du hast ${n}/${m} Teile. Sobald du einen als gelesen markierst, kannst du einen neuen nehmen.`, hlimitFull: m => m === 1 ? 'Du hast gerade einen Teil 🌸 Lies ihn zuerst und tippe auf „Gelesen“, dann kannst du einen neuen nehmen.' : `Du hast gerade ${m} Teile 🌸 Lies sie zuerst und markiere sie, dann kannst du neue nehmen.`,
+    nextRoundHint: 'Alle Teile dieses Hatims sind vergeben – der nächste Hatim ist geöffnet!', waitTitle: 'Wartet auf dich', waitDays: d => d === 0 ? 'heute genommen' : `seit ${d} Tagen`,
+    bekleyen: 'Offene Lesungen', bekleyenNone: 'Keine offenen Lesungen 🌸', serbest: 'Freigeben', serbestQ: 'Diesen Teil wieder freigeben?',
     free: 'Frei', duaReminder: 'Die Hatim-Dua nicht vergessen! Sie wird gelesen, wenn alle Teile fertig sind.', duaWait: 'Erst müssen alle Teile gelesen sein.',
     garden: 'Mein Garten', chooseFlower: 'Welche Blume möchtest du wachsen lassen?', flowers: { gul: 'Rose', lale: 'Tulpe', papatya: 'Gänseblümchen', aycicegi: 'Sonnenblume', menekse: 'Veilchen' },
     credit: 'Garten-Guthaben', shop: { su: 'Wasser', gunes: 'Sonne', gubre: 'Dünger' }, gardenHint: 'Deine Gesamtpunkte sinken nie. Ausgegeben wird nur das Garten-Guthaben.',
@@ -78,7 +84,7 @@ const T = {
     roles: { mentor: 'Mentorin', mesul: 'Mesul', admin: 'Admin', ogrenci: 'Schülerin' }, close: 'Schließen', back: '‹ Zurück', source: 'Quelle', more: 'Weiterlesen',
     errors: { login: 'Benutzername oder PIN falsch.', locked: 'Zu viele Versuche. Bitte in 15 Minuten nochmal.', join_code: 'Gruppencode nicht gefunden.', username_taken: 'Benutzername ist schon vergeben.',
       username_format: 'Benutzername 3–20 Zeichen: Kleinbuchstaben, Zahlen, Punkt.', pin_format: 'PIN muss 4–8 Ziffern haben.', name: 'Bitte deinen Namen eingeben.', nickname: 'Spitzname mindestens 2 Zeichen.',
-      taken: 'Diesen Teil hat gerade jemand anderes genommen.', credit: 'Nicht genug Guthaben.', auth: 'Sitzung abgelaufen. Bitte neu anmelden.', pinmatch: 'PINs stimmen nicht überein.', net: 'Verbindungsproblem. Bitte nochmal.', already: 'Dieses Türchen ist schon offen.', dua_wait: 'Erst müssen alle Teile gelesen sein.', locked_day: 'Dieses Türchen ist noch verschlossen.', fields: 'Bitte alle Felder ausfüllen.' },
+      taken: 'Diesen Teil hat gerade jemand anderes genommen.', credit: 'Nicht genug Guthaben.', auth: 'Sitzung abgelaufen. Bitte neu anmelden.', pinmatch: 'PINs stimmen nicht überein.', net: 'Verbindungsproblem. Bitte nochmal.', already: 'Dieses Türchen ist schon offen.', dua_wait: 'Erst müssen alle Teile gelesen sein.', hatim_limit: 'Lies zuerst deine genommenen Teile 🌸', round_closed: 'Dieser Hatim ist noch nicht geöffnet.', locked_day: 'Dieses Türchen ist noch verschlossen.', fields: 'Bitte alle Felder ausfüllen.' },
   },
 };
 let lang = localStorage.getItem('ua_lang') || 'tr';
@@ -266,6 +272,9 @@ function viewToday(v) {
   const first = S.calendar[0];
   const missed = S.calendar.filter(c => c.open && c.ready && !c.done && c.tarih < S.today).length;
   let html = '';
+  const hb = S.hatimBekleyen || [];
+  if (hb.length) html += `<div class="card hwait" style="background:var(--gold-soft);box-shadow:none"><b>📖 ${L.waitTitle}</b>${hb.map(x => `<div class="row small" style="margin-top:6px"><span>${esc(L.hatimKinds[x.kind])} · ${esc(x.label)}</span><span class="spacer"></span><span class="${x.days >= 7 ? '' : 'muted'}" style="${x.days >= 7 ? 'color:var(--rose);font-weight:800' : ''}">${esc(L.waitDays(x.days))}</span></div>`).join('')}
+    <button class="btn sm soft" id="gohatim" style="margin-top:10px">${L.tabs.hatim} →</button></div>`;
   if (!d) {
     const before = first && S.today < first.tarih;
     html += `<div class="card center"><div style="font-size:40px">🌙</div><p>${before ? (lang === 'tr' ? 'Üç aylar çok yakında başlıyor!' : 'Die drei Monate beginnen bald!') : (lang === 'tr' ? 'Üç aylar tamamlandı. Allah kabul etsin!' : 'Die drei Monate sind vorbei. Möge Allah es annehmen!')}</p></div>`;
@@ -276,6 +285,7 @@ function viewToday(v) {
     <div class="chips">${((S.user.cetele.filter(k => S.ceteleItems.includes(k))).length ? S.user.cetele.filter(k => S.ceteleItems.includes(k)) : ['kuran']).map(k => `<button class="chip ${S.ceteleToday.includes(k) ? 'on' : ''}" data-ce="${k}">${S.ceteleToday.includes(k) ? '✓ ' : ''}${esc(L.items[k] || k)}</button>`).join('')}</div></div>`;
   html += namazCard();
   v.innerHTML = html;
+  if (qs('#gohatim', v)) qs('#gohatim', v).onclick = () => { const h = S.hatimBekleyen[0]; if (h) hatimKind = h.kind; tab = 'hatim'; render(); window.scrollTo(0, 0); };
   bindNamaz(v);
   if (d) {
     const box = qs('#dayc', v);
@@ -349,45 +359,85 @@ async function viewHatim(v) {
 }
 function drawHatim(box, st) {
   const L = t();
-  const pct = Math.round(100 * st.progress.done / st.progress.total);
-  const byUnit = {};
-  st.parts.forEach(p => { if (!p.dua) (byUnit[p.unit] = byUnit[p.unit] || []).push(p); });
-  const dua = st.parts.find(p => p.dua);
+  const rounds = st.rounds || [{ round: st.round, parts: st.parts, progress: st.progress, duaReady: st.duaReady }];
+  const full = st.limit && st.myOpen >= st.limit;
   const tagFor = p => p.status === 'okundu' ? `<span class="tag ok">✓ ${L.doneTag}</span>` : p.mine ? `<span class="tag mine">${L.mine}</span>` : p.status ? `<span class="tag">${esc(L.takenBy(p.by))}</span>` : '';
-  const actsFor = (p, label) => {
-    if (p.mine && p.status === 'alindi') return `<button class="btn sm sage" data-op="done" data-p="${p.id}">${L.read}</button><button class="btn sm ghost" data-op="release" data-p="${p.id}">${L.release}</button>`;
-    if (!p.status) return `<button class="btn sm soft" data-op="claim" data-p="${p.id}">${label || L.take}</button>`;
-    return '';
+  const roundHtml = (rd, idx) => {
+    const R = rd.round;
+    const actsFor = (p, label) => {
+      if (p.mine && p.status === 'alindi') return `<button class="btn sm sage" data-op="done" data-r="${R}" data-p="${p.id}">${L.read}</button><button class="btn sm ghost" data-op="release" data-r="${R}" data-p="${p.id}">${L.release}</button>`;
+      if (!p.status && (p.dua || !full) && plays()) return `<button class="btn sm soft" data-op="claim" data-r="${R}" data-p="${p.id}">${label || L.take}</button>`;
+      return '';
+    };
+    const byUnit = {};
+    rd.parts.forEach(p => { if (!p.dua) (byUnit[p.unit] = byUnit[p.unit] || []).push(p); });
+    const dua = rd.parts.find(p => p.dua);
+    const pct = Math.round(100 * rd.progress.done / rd.progress.total);
+    const rowsHtml = Object.keys(byUnit).map(u => {
+      const ps = byUnit[u];
+      const whole = ps.find(p => p.whole); const halves = ps.filter(p => p.half);
+      const anyHalf = halves.some(h => h.status);
+      let st2 = '', acts = '';
+      if (whole.status || !anyHalf) {
+        st2 = whole.status ? tagFor(whole) : `<span class="muted">${L.free}</span>`;
+        acts = whole.status ? actsFor(whole) : actsFor(whole, halves.length ? L.whole : L.take) + halves.map(h => actsFor(h, h.half === 'a' ? L.half1 : L.half2)).join('');
+      } else {
+        st2 = halves.map(h => `${h.half === 'a' ? '½¹' : '½²'} ${h.status ? tagFor(h) : `<span class="muted">${L.free}</span>`}`).join('<br>');
+        acts = halves.map(h => h.status ? actsFor(h) : actsFor(h, h.half === 'a' ? L.half1 : L.half2)).join('');
+      }
+      return `<div class="hrow"><div class="lft"><span class="nm">${esc(hatimKind === 'kuran' ? u + '. Cüz' : whole.label)}</span><span class="st">${st2}</span></div><span class="acts">${acts}</span></div>`;
+    }).join('');
+    const hasFree = r => r.parts.some(p => !p.dua && !p.status);
+    const firstFree = rounds.findIndex(hasFree);
+    const isOpen = rounds.length === 1 || rd.parts.some(p => p.mine && p.status === 'alindi') || idx === (firstFree < 0 ? 0 : firstFree);
+    return `<details class="card hround" ${isOpen ? 'open' : ''}>
+      <summary class="row" style="cursor:pointer;list-style:none"><h2 style="margin:0">${L.round(R)}</h2><span class="spacer"></span><b>${rd.progress.done}/${rd.progress.total}</b>${rounds.length > 1 ? '<span class="muted" style="margin-left:8px">▾</span>' : ''}</summary>
+      <div class="prog"><div style="width:${pct}%"></div></div>
+      ${rowsHtml}
+      ${dua ? `<div class="hrow dua"><div class="lft"><span class="nm">🤲 ${esc(dua.label === 'Hatim Duası' ? (lang === 'tr' ? 'Hatim Duası' : 'Hatim-Dua') : 'Dua')}</span><span class="st">${dua.status ? tagFor(dua) : `<span>${L.duaReminder}</span>`}</span></div><span class="acts">${actsFor(dua)}</span></div>` : ''}
+    </details>`;
   };
-  const rowsHtml = Object.keys(byUnit).map(u => {
-    const ps = byUnit[u];
-    const whole = ps.find(p => p.whole); const halves = ps.filter(p => p.half);
-    const anyHalf = halves.some(h => h.status);
-    let st2 = '', acts = '';
-    if (whole.status || !anyHalf) {
-      st2 = whole.status ? tagFor(whole) : `<span class="muted">${L.free}</span>`;
-      acts = whole.status ? actsFor(whole) : actsFor(whole, halves.length ? L.whole : L.take) + halves.map(h => actsFor(h, h.half === 'a' ? L.half1 : L.half2)).join('');
-    } else {
-      st2 = halves.map(h => `${h.half === 'a' ? '½¹' : '½²'} ${h.status ? tagFor(h) : `<span class="muted">${L.free}</span>`}`).join('<br>');
-      acts = halves.map(h => h.status ? actsFor(h) : actsFor(h, h.half === 'a' ? L.half1 : L.half2)).join('');
-    }
-    return `<div class="hrow"><div class="lft"><span class="nm">${esc(hatimKind === 'kuran' ? u + '. Cüz' : whole.label)}</span><span class="st">${st2}</span></div><span class="acts">${acts}</span></div>`;
-  }).join('');
   box.innerHTML = `
     ${hatimKind === 'kuran' ? `<div class="card small" style="background:var(--gold-soft);box-shadow:none;line-height:1.5">📜 ${L.hatimIntro}</div>` : ''}
-    <div class="card"><div class="row"><h2 style="margin:0">${L.round(st.round)}</h2><span class="spacer"></span><b>${st.progress.done}/${st.progress.total}</b></div>
-    <div class="prog"><div style="width:${pct}%"></div></div>${st.completed ? `<div class="small" style="color:var(--sage);font-weight:800">🎉 ${L.completedN(st.completed)}</div>` : ''}</div>
-    <div class="card">${rowsHtml}
-    ${dua ? `<div class="hrow dua"><div class="lft"><span class="nm">🤲 ${esc(dua.label === 'Hatim Duası' ? (lang === 'tr' ? 'Hatim Duası' : 'Hatim-Dua') : 'Dua')}</span><span class="st">${dua.status ? tagFor(dua) : `<span>${L.duaReminder}</span>`}</span></div><span class="acts">${actsFor(dua)}</span></div>` : ''}
-    </div>`;
+    ${st.completed ? `<div class="card small center" style="color:var(--sage);font-weight:800">🎉 ${L.completedN(st.completed)}</div>` : ''}
+    ${plays() && st.limit ? `<div class="card small" style="line-height:1.5;${full ? 'background:var(--rose-soft);box-shadow:none' : ''}">${full ? L.hlimitFull(st.limit) : L.hlimit(st.myOpen, st.limit)}</div>` : ''}
+    ${rounds.length > 1 && !rounds[0].parts.some(p => !p.dua && !p.status) ? `<div class="small muted center" style="margin:4px 0 8px">✨ ${L.nextRoundHint}</div>` : ''}
+    ${rounds.map(roundHtml).join('')}`;
   qsa('[data-op]', box).forEach(b => b.onclick = async () => {
     b.disabled = true;
     try {
-      const st2 = await api('hatimAction', { kind: hatimKind, op: b.dataset.op, part: b.dataset.p });
-      if (b.dataset.op === 'done') { toast('🌸 ' + t().doneTag); if (st2.round > st.round) confetti(); }
+      const st2 = await api('hatimAction', { kind: hatimKind, op: b.dataset.op, part: b.dataset.p, round: Number(b.dataset.r) });
+      if (b.dataset.op === 'done') { toast('🌸 ' + t().doneTag); if ((st2.completed || 0) > (st.completed || 0)) confetti(); }
       drawHatim(box, st2);
-      if (b.dataset.op === 'done' && plays()) api('boot').then(r => { S = r; qs('.pill') && (qs('.pill').textContent = `✦ ${S.points.total} ${t().points}`); });
-    } catch (e) { toast(errText(e.code)); if (e.code === 'taken') api('hatim', { kind: hatimKind }).then(s => drawHatim(box, s)); else b.disabled = false; }
+      if (plays()) api('boot').then(r => { S = r; qs('.pill') && (qs('.pill').textContent = `✦ ${S.points.total} ${t().points}`); });
+    } catch (e) { toast(errText(e.code)); if (['taken', 'hatim_limit', 'round_closed'].includes(e.code)) api('hatim', { kind: hatimKind }).then(s => drawHatim(box, s)); else b.disabled = false; }
+  });
+}
+
+// Liste der offenen Lesungen für Mentorin / Mesul / Admin
+async function bekleyenCard(box) {
+  const L = t();
+  box.innerHTML = `<div class="card center muted">…</div>`;
+  let r; try { r = await api('hatimBekleyen'); } catch (e) { box.innerHTML = ''; return; }
+  const draw = r => {
+    box.innerHTML = `<details class="card" style="overflow-x:auto" ${r.list.some(x => x.days >= r.waitDays) ? 'open' : ''}><summary class="row" style="cursor:pointer;list-style:none"><h2 style="margin:0;flex:1">📖 ${L.bekleyen}</h2><span class="badge ${r.list.some(x => x.days >= r.waitDays) ? 'rose' : ''}">${r.list.length}</span></summary>
+      ${r.list.length ? `<table class="tbl"><tbody>${r.list.map((x, i) => `<tr><td><b>${esc(x.realName)}</b><br><small class="muted">${esc(x.group || '')}</small></td><td style="white-space:nowrap"><small>${esc(L.hatimKinds[x.kind])} (${x.round}.)<br>${esc(x.label)}</small></td><td style="white-space:nowrap">${x.days >= r.waitDays ? '⏳ ' : ''}<small style="${x.days >= r.waitDays ? 'color:var(--rose);font-weight:800' : ''}">${esc(L.waitDays(x.days))}</small></td>
+        ${r.canRelease ? `<td><button class="btn sm ghost" data-sb="${i}">${L.serbest}</button></td>` : ''}</tr>`).join('')}</tbody></table>` : `<p class="muted">${L.bekleyenNone}</p>`}</details>`;
+    qsa('[data-sb]', box).forEach(b => b.onclick = async () => {
+      const x = r.list[Number(b.dataset.sb)];
+      confirmSheet(`${x.realName} · ${L.hatimKinds[x.kind]} · ${x.label}`, L.serbestQ, async () => {
+        try { const r2 = await api('hatimSerbest', { kind: x.kind, round: x.round, part: x.part }); toast('✓'); draw(r2); } catch (e) { toast(errText(e.code)); }
+      });
+    });
+  };
+  draw(r);
+}
+function confirmSheet(title, q, yes) {
+  const L = t();
+  openSheet(box => {
+    box.innerHTML = `<h2>${esc(title)}</h2><p>${esc(q)}</p><div class="row" style="gap:8px"><button class="btn ghost" id="cn">${lang === 'tr' ? 'Vazgeç' : 'Abbrechen'}</button><span class="spacer"></span><button class="btn" id="cy">${L.serbest}</button></div>`;
+    qs('#cn', box).onclick = closeSheet;
+    qs('#cy', box).onclick = () => { closeSheet(); yes(); };
   });
 }
 
@@ -476,7 +526,8 @@ async function viewGroup(v, code) {
     <div class="card" style="overflow-x:auto"><h2>${L.members} (${r.members.length})</h2>
     ${r.members.length ? `<table class="tbl"><thead><tr><th></th><th>${L.today}</th><th>${L.doors}</th><th>${L.streakS}</th><th>${L.pts}</th><th>📖</th><th></th></tr></thead><tbody>
     ${r.members.map(m => `<tr><td><b>${esc(m.realName)}</b><br><small class="muted">${esc(m.nickname)} · ${esc(L.levels[m.level] ? L.levels[m.level][0] : '')}</small></td><td>${m.todayDone ? '🌸' : '–'}</td><td>${m.doorsDone}/${doorsAvail}</td><td>${m.streak ? '🔥' + m.streak : '–'}</td><td><b>${m.points}</b></td><td><small>${m.hatimDone}${m.hatimOpen ? ' (+' + m.hatimOpen + ')' : ''}</small></td>
-      <td><button class="btn sm ghost" data-reset="${esc(m.username)}" data-name="${esc(m.realName)}">PIN</button></td></tr>`).join('')}</tbody></table>` : `<p class="muted">${L.empty}</p>`}</div>`;
+      <td><button class="btn sm ghost" data-reset="${esc(m.username)}" data-name="${esc(m.realName)}">PIN</button></td></tr>`).join('')}</tbody></table>` : `<p class="muted">${L.empty}</p>`}</div>${code ? '' : '<div id="bkl"></div>'}`;
+  if (!code) bekleyenCard(qs('#bkl', v));
   if (code) qs('#back', v).onclick = () => { staffView = null; render(); };
   qsa('[data-reset]', v).forEach(b => b.onclick = () => resetPinDialog(b.dataset.reset, b.dataset.name));
 }
@@ -504,7 +555,9 @@ async function viewOverview(v) {
     <div class="card" style="overflow-x:auto" id="srank"><div class="row"><h2 style="margin:0;flex:1">⭐ ${L.studentRank}</h2><button class="btn sm soft" id="srbtn">${L.showRank}</button></div></div>
     ${(r.mentors || []).length ? `<div class="card" style="overflow-x:auto"><h2>👩‍🏫 ${L.mentors}</h2><table class="tbl"><thead><tr><th></th><th>${L.today}</th><th>${L.doors}</th><th>${L.streakS}</th><th>${L.pts}</th></tr></thead><tbody>${r.mentors.map(m => `<tr><td><b>${esc(m.realName)}</b><br><small class="muted">${esc(m.group)}</small></td><td>${m.todayDone ? '🌸' : '–'}</td><td>${m.doorsDone}/${r.doorsAvail}</td><td>${m.streak ? '🔥' + m.streak : '–'}</td><td><b>${m.points}</b></td></tr>`).join('')}</tbody></table></div>` : ''}
     ${S.user.role === 'mesul' ? duyuruForm() : ''}
-    <div class="card"><h2>📖 Hatim</h2>${['kuran', 'cevsen', 'tevhidname'].map(k => `<div class="row small" style="margin:6px 0"><b style="width:100px">${L.hatimKinds[k]}</b><span class="spacer">${L.round(r.hatim[k].round)}: ${r.hatim[k].progress.done}/${r.hatim[k].progress.total}</span><span class="badge sage">✓ ${r.hatim[k].completed}</span></div>`).join('')}</div>`;
+    <div class="card"><h2>📖 Hatim</h2>${['kuran', 'cevsen', 'tevhidname'].map(k => `<div class="row small" style="margin:6px 0"><b style="width:100px">${L.hatimKinds[k]}</b><span class="spacer">${(r.hatim[k].rounds || [r.hatim[k]]).map(x => `${L.round(x.round)}: ${x.progress.done}/${x.progress.total}`).join('<br>')}</span><span class="badge sage">✓ ${r.hatim[k].completed}</span></div>`).join('')}</div>
+    <div id="bkl"></div>`;
+  bekleyenCard(qs('#bkl', v));
   qsa('[data-g]', v).forEach(tr => tr.onclick = () => { staffView = tr.dataset.g; render(); });
   bindDuyuru(v);
   const sb = qs('#srbtn', v);
