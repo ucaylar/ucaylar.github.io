@@ -403,7 +403,7 @@ function drawHatim(box, st) {
     ${hatimKind === 'kuran' ? `<div class="card small" style="background:var(--gold-soft);box-shadow:none;line-height:1.5">📜 ${L.hatimIntro}</div>` : ''}
     ${st.completed ? `<div class="card small center" style="color:var(--sage);font-weight:800">🎉 ${L.completedN(st.completed)}</div>` : ''}
     ${plays() && st.limit ? `<div class="card small" style="line-height:1.5;${full ? 'background:var(--rose-soft);box-shadow:none' : ''}">${full ? L.hlimitFull(st.limit) : L.hlimit(st.myOpen, st.limit)}</div>` : ''}
-    ${rounds.length > 1 && !rounds[0].parts.some(p => !p.dua && !p.status) ? `<div class="small muted center" style="margin:4px 0 8px">✨ ${L.nextRoundHint}</div>` : ''}
+    
     ${rounds.map(roundHtml).join('')}`;
   qsa('[data-op]', box).forEach(b => b.onclick = async () => {
     b.disabled = true;
