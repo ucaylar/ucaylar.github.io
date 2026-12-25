@@ -33,6 +33,7 @@ const T = {
     credit: 'Bahçe kredisi', shop: { su: 'Su', gunes: 'Güneş', gubre: 'Gübre' }, gardenHint: 'Toplam puanların hiç azalmaz. Sadece bahçe kredisini harcarsın.',
     stage: ['Tohum', 'Filiz', 'Fide', 'Gövde', 'Tomurcuk', 'Açılıyor', 'Çiçek', 'Tam çiçek'], nextStage: n => `Bir sonraki aşamaya ${n} büyüme puanı`,
     noCredit: 'Yeterli kredin yok – biraz daha zikir? 😊',
+    fullBloom: 'Maşallah, çiçeğin tam açtı! 🌸 Onu bahçene dikip yeni bir çiçek yetiştirebilirsin.', plantNew: 'Bahçeme dik, yeni çiçek seç 🌱', chooseNext: 'Sıradaki çiçeğin hangisi olsun?', myGarden: n => `Bahçem · ${n} çiçek`, gardenEmpty: 'Tam açan çiçeklerin burada toplanacak 🌷',
     rankShow: 'Sıralamada görün', rankHint: 'Açarsan takma adınla görünürsün. Kapalıyken sadece sen kendi sıranı görürsün.',
     myRank: (r, n) => `Sen ${n} kişi içinde ${r}. sıradasın`, top: 'Sıralama', groupRank: 'Gruplar (kişi başı ortalama)', empty: 'Henüz kimse yok.',
     profile: 'Ayarlar', lang: 'Dil', myLevel: 'Varsayılan seviyem', ceteleChoose: 'Çetelemde takip ettiklerim', changePin: 'PIN değiştir', oldPin: 'Eski PIN', newPin: 'Yeni PIN', save: 'Kaydet', saved: 'Kaydedildi',
@@ -72,6 +73,7 @@ const T = {
     credit: 'Garten-Guthaben', shop: { su: 'Wasser', gunes: 'Sonne', gubre: 'Dünger' }, gardenHint: 'Deine Gesamtpunkte sinken nie. Ausgegeben wird nur das Garten-Guthaben.',
     stage: ['Samen', 'Keim', 'Setzling', 'Stängel', 'Knospe', 'Öffnet sich', 'Blüte', 'Volle Blüte'], nextStage: n => `Noch ${n} Wachstumspunkte bis zur nächsten Stufe`,
     noCredit: 'Nicht genug Guthaben – noch ein bisschen Zikir? 😊',
+    fullBloom: 'Maşallah, deine Blume ist voll erblüht! 🌸 Du kannst sie in deinen Garten setzen und eine neue wachsen lassen.', plantNew: 'In den Garten setzen, neue Blume wählen 🌱', chooseNext: 'Welche Blume soll als Nächstes wachsen?', myGarden: n => `Mein Garten · ${n} Blumen`, gardenEmpty: 'Deine voll erblühten Blumen werden hier gesammelt 🌷',
     rankShow: 'In der Rangliste zeigen', rankHint: 'Wenn an, erscheinst du mit deinem Spitznamen. Sonst siehst nur du deinen Platz.',
     myRank: (r, n) => `Du bist auf Platz ${r} von ${n}`, top: 'Rangliste', groupRank: 'Gruppen (Durchschnitt pro Person)', empty: 'Noch niemand.',
     profile: 'Einstellungen', lang: 'Sprache', myLevel: 'Mein Standard-Niveau', ceteleChoose: 'Was ich im Çetele verfolge', changePin: 'PIN ändern', oldPin: 'Alte PIN', newPin: 'Neue PIN', save: 'Speichern', saved: 'Gespeichert',
@@ -489,15 +491,25 @@ function viewGarden(v) {
     qsa('[data-fl]', v).forEach(b => b.onclick = async () => { try { const r = await api('profile', { flower: b.dataset.fl }); S.user = r.user; render(); } catch (e) { toast(errText(e.code)); } });
     return;
   }
-  const g = S.points.grow; const s = stageOf(g); const next = STAGES[s + 1];
+  const FULL = S.flowerFull || 38; const done = S.user.bahce || [];
+  const curGrow = () => Math.max(0, S.points.grow - FULL * done.length);
+  const g = curGrow(); const s = stageOf(g); const next = STAGES[s + 1]; const full = g >= FULL;
   v.innerHTML = `<div class="garden">${flowerSvg(S.user.flower, s)}</div>
     <div class="row" style="margin:12px 2px"><span class="badge sage">${esc(L.flowers[S.user.flower])} · ${esc(L.stage[s])}</span><span class="spacer"></span><span class="pill">💧 ${S.points.credit} ${esc(L.credit)}</span></div>
     ${next !== undefined ? `<div class="small muted" style="margin:0 2px 6px">${L.nextStage(next - g)}</div><div class="prog"><div style="width:${Math.round(100 * (g - STAGES[s]) / (next - STAGES[s]))}%"></div></div>` : ''}
-    <div class="shop" style="margin-top:12px">${Object.keys(S.garden).map(k => `<button data-buy="${k}" ${S.points.credit < S.garden[k].cost ? 'disabled style="opacity:.5"' : ''}><span class="e">${{ su: '💧', gunes: '☀️', gubre: '🌱' }[k]}</span><b>${esc(L.shop[k])}</b><small>${S.garden[k].cost} ✦ · +${S.garden[k].grow}</small></button>`).join('')}</div>
+    ${full ? `<div class="card center" style="background:var(--sage-soft);box-shadow:none;margin-top:12px"><p style="margin:0 0 10px;line-height:1.5">${L.fullBloom}</p><button class="btn" id="plant">${L.plantNew}</button></div>`
+      : `<div class="shop" style="margin-top:12px">${Object.keys(S.garden).map(k => `<button data-buy="${k}" ${S.points.credit < S.garden[k].cost ? 'disabled style="opacity:.5"' : ''}><span class="e">${{ su: '💧', gunes: '☀️', gubre: '🌱' }[k]}</span><b>${esc(L.shop[k])}</b><small>${S.garden[k].cost} ✦ · +${S.garden[k].grow}</small></button>`).join('')}</div>`}
+    <div class="card" style="margin-top:12px"><h2>🌷 ${L.myGarden(done.length)}</h2>${done.length ? `<div class="bed">${done.map(f => `<div title="${esc(L.flowers[f] || '')}">${flowerSvg(f, 7, true)}</div>`).join('')}</div>` : `<p class="small muted" style="margin:0">${L.gardenEmpty}</p>`}</div>
     <p class="small muted center" style="margin-top:14px">${L.gardenHint}</p>`;
+  if (qs('#plant', v)) qs('#plant', v).onclick = () => openSheet(box => {
+    box.innerHTML = `<h2>${L.chooseNext}</h2><div class="flowers">${S.flowers.map(f => `<button data-nf="${f}">${flowerSvg(f, 7, true)}<div>${esc(L.flowers[f])}</div></button>`).join('')}</div>`;
+    qsa('[data-nf]', box).forEach(b => b.onclick = async () => {
+      try { const r = await api('gardenPlant', { flower: b.dataset.nf }); S.user = r.user; S.points = r.points; closeSheet(); confetti(); render(); } catch (e) { toast(errText(e.code)); }
+    });
+  });
   qsa('[data-buy]', v).forEach(b => b.onclick = async () => {
     b.disabled = true;
-    try { const before = stageOf(S.points.grow); const r = await api('gardenBuy', { item: b.dataset.buy }); S.points = r.points; if (stageOf(S.points.grow) > before) confetti(); render(); }
+    try { const before = stageOf(curGrow()); const r = await api('gardenBuy', { item: b.dataset.buy }); S.points = r.points; if (stageOf(curGrow()) > before) confetti(); render(); }
     catch (e) { toast(e.code === 'credit' ? L.noCredit : errText(e.code)); b.disabled = false; }
   });
 }
